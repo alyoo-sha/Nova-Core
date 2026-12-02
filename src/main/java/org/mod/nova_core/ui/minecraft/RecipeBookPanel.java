@@ -67,6 +67,9 @@ public final class RecipeBookPanel extends Panel {
     // Запоминается между окнами / Remembered between windows
     private static boolean open = false;
     private static boolean showAllSetting = true;
+    private static boolean craftableOnlySetting = false;
+    // Панель, которая сейчас на экране; нужна интеграциям, чтобы обойти её область / The panel currently on screen; integrations use it to avoid its area
+    private static RecipeBookPanel active = null;
 
     private final RecipeBookMenu<?> menu;
     private final List<RecipeBookCategories> categories;
@@ -74,7 +77,7 @@ public final class RecipeBookPanel extends Panel {
     private final List<ItemCell> tabCells = new ArrayList<>();
     private final ListModel<RecipeCollection> collections = new ListModel<>();
     private final Signal<String> query = Signal.of("");
-    private final Signal<Boolean> craftableOnly = Signal.of(false);
+    private final Signal<Boolean> craftableOnly = Signal.of(craftableOnlySetting);
     private final Signal<Boolean> showAll = Signal.of(showAllSetting);
     private final Signal<Integer> category = Signal.of(0);
 
@@ -115,7 +118,10 @@ public final class RecipeBookPanel extends Panel {
 
         whileMounted(() -> {
             scope().subscribe(query, q -> refresh());
-            scope().subscribe(craftableOnly, c -> refresh());
+            scope().subscribe(craftableOnly, c -> {
+                craftableOnlySetting = c;
+                refresh();
+            });
             scope().subscribe(category, c -> refresh());
             scope().subscribe(showAll, v -> {
                 showAllSetting = v;
@@ -143,6 +149,28 @@ public final class RecipeBookPanel extends Panel {
         }));
         panel.refresh();
         return panel;
+    }
+
+    @Override
+    protected void onMount() {
+        super.onMount();
+        active = this;
+    }
+
+    @Override
+    protected void onUnmount() {
+        if (active == this) active = null;
+        super.onUnmount();
+    }
+
+    // Область экрана под книгу: x, y, ширина, высота; null, если у этого экрана нет книги. Область не зависит от того,
+    // открыта ли книга, поэтому раскладка других модов (например, EMI) не прыгает при открытии
+    // The screen area reserved for the book: x, y, width, height; null if this screen has no book. The area does not depend
+    // on whether the book is open, so the layout of other mods (e.g. EMI) does not jump when it opens
+    public static int[] reservedBounds(Screen screen) {
+        RecipeBookPanel panel = active;
+        if (panel == null || Minecraft.getInstance().screen != screen) return null;
+        return new int[] {panel.absX(), panel.absY(), panel.getWidth(), panel.getHeight()};
     }
 
     private static ItemStack resultOf(Recipe<?> recipe) {

@@ -36,4 +36,8 @@ public interface InventoryInteraction {
     // Menu slot numbers the module asks to highlight (e.g. picked for an even split).
     // Nova windows draw them in the theme color under the items
     default Collection<Integer> highlightedSlots(AbstractContainerScreen<?> screen) { return List.of(); }
+
+    // Предпросмотр содержимого слотов (например, доли при делении поровну); окна Nova рисуют его поверх предметов
+    // A preview of slot contents (e.g. the shares of an even split); Nova windows draw it above the items
+    default List<SlotPreview> slotPreviews(AbstractContainerScreen<?> screen) { return List.of(); }
 }

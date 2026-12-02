@@ -5,4 +5,6 @@ dependencies {
   implementation(jarJar("io.github.llamalad7:mixinextras-forge:0.5.5")) {
     jarJar.ranged(it, "[0.5.5,)")
   }
+
+  compileOnly fg.deobf("maven.modrinth:emi:1.1.24+1.20.1+forge")
 }

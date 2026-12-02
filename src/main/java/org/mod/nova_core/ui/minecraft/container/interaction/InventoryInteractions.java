@@ -7,6 +7,7 @@ import javax.annotation.Nullable;
 import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.function.Consumer;
 import java.util.function.IntConsumer;
 
 // Реестр модулей работы с инвентарём; его опрашивают экраны на базе NovaContainerScreen
@@ -71,6 +72,14 @@ public final class InventoryInteractions {
         for (InventoryInteraction i : ENTRIES) {
             if (!i.appliesTo(screen)) continue;
             for (int id : i.highlightedSlots(screen)) sink.accept(id);
+        }
+    }
+
+    // Собирает предпросмотры слотов от модулей / Collects the slot previews from modules
+    public static void collectPreviews(AbstractContainerScreen<?> screen, Consumer<SlotPreview> sink) {
+        for (InventoryInteraction i : ENTRIES) {
+            if (!i.appliesTo(screen)) continue;
+            for (SlotPreview preview : i.slotPreviews(screen)) sink.accept(preview);
         }
     }
 }

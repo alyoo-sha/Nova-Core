@@ -23,6 +23,7 @@ import org.mod.nova_core.ui.minecraft.RecipeBookPanel;
 import org.mod.nova_core.ui.minecraft.UiHost;
 import org.mod.nova_core.ui.minecraft.container.interaction.InventoryInteractions;
 import org.mod.nova_core.ui.minecraft.container.interaction.InventoryMouseEvent;
+import org.mod.nova_core.ui.minecraft.container.interaction.SlotPreviewPainter;
 import org.mod.nova_core.ui.style.Styles;
 
 // Экран контейнера на Nova Core: две отдельные панели вместо ванильной текстуры. Работает с любым меню,
@@ -169,6 +170,16 @@ public abstract class NovaContainerScreen<M extends AbstractContainerMenu> exten
         });
     }
 
+    // Предпросмотр слотов от модулей (доли деления поровну) поверх предметов / Slot previews from modules (even split shares) above the items
+    private void drawModulePreviews(GuiGraphics g) {
+        if (host.hasModal()) return;
+        InventoryInteractions.collectPreviews(this, preview -> {
+            if (preview.slotId() < 0 || preview.slotId() >= menu.slots.size()) return;
+            Slot s = menu.slots.get(preview.slotId());
+            if (s.isActive()) SlotPreviewPainter.draw(g, font, s.x, s.y, preview);
+        });
+    }
+
     // Нужен кнопке рецептов / Needed by the recipe book button
     protected final Panel machinePanel() {
         return machinePanel;
@@ -176,7 +187,11 @@ public abstract class NovaContainerScreen<M extends AbstractContainerMenu> exten
 
     // Подписи рисуют виджеты / The labels are drawn by widgets
     @Override
-    protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {}
+    protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
+        // Вызывается после слотов и до предмета на курсоре: предпросмотр модулей ложится под ним
+        // Called after the slots and before the cursor item: the module previews go under it
+        drawModulePreviews(g);
+    }
 
     // Подсказка слота нашей темы вместо ванильной / The slot tooltip in our theme instead of the vanilla one
     @Override
