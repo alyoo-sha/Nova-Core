@@ -51,6 +51,16 @@
   "nova_core.tab.minecraft.inventory": "Inventory",
   "nova_core.tab.minecraft.hotbar": "Hotbars",
 
+  "tooltip.nova_core.nlib.hold_ctrl": "Hold Ctrl for tags",
+  "tooltip.nova_core.nlib.hold_alt": "Hold Alt for NBT",
+  "tooltip.nova_core.nlib.block_tags": "Block tags:",
+  "tooltip.nova_core.nlib.item_tags": "Item tags:",
+  "tooltip.nova_core.nlib.fluid_tags": "Fluid tags:",
+  "tooltip.nova_core.nlib.more_lines": "… %s more lines",
+  "tooltip.nova_core.nlib.uses_left": "%s uses left",
+  "tooltip.nova_core.nlib.one_use_left": "1 use left",
+  "tooltip.nova_core.nlib.unlimited_uses": "Unlimited uses",
+
   "nova_core.title.container.crafting": "Crafting",
   "nova_core.title.container.inventory": "Inventory"
 }

@@ -51,6 +51,16 @@
   "nova_core.tab.minecraft.inventory": "Инвентарь",
   "nova_core.tab.minecraft.hotbar": "Хотбары",
 
+  "tooltip.nova_core.nlib.hold_ctrl": "Удерживайте Ctrl для тегов",
+  "tooltip.nova_core.nlib.hold_alt": "Удерживайте Alt для NBT",
+  "tooltip.nova_core.nlib.block_tags": "Теги блока:",
+  "tooltip.nova_core.nlib.item_tags": "Теги предмета:",
+  "tooltip.nova_core.nlib.fluid_tags": "Теги жидкости:",
+  "tooltip.nova_core.nlib.more_lines": "… ещё строк: %s",
+  "tooltip.nova_core.nlib.uses_left": "Осталось использований: %s",
+  "tooltip.nova_core.nlib.one_use_left": "Осталось 1 использование",
+  "tooltip.nova_core.nlib.unlimited_uses": "Неограниченное число использований",
+
   "nova_core.title.container.crafting": "Создание",
   "nova_core.title.container.inventory": "Инвентарь"
 }

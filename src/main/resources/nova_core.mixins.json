@@ -1,10 +1,11 @@
 {
   "required": true,
   "minVersion": "0.8",
-  "package": "org.mod.nova_core.mixin",
+  "package": "org.mod.nova_core.nlib.mixin",
   "compatibilityLevel": "JAVA_17",
   "refmap": "nova_core.refmap.json",
   "mixins": [
+    "RecipeManagerMixin"
   ],
   "client": [
   ],
